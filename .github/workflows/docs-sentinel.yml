@@ -14,11 +14,14 @@ permissions:
 
 jobs:
   docs-sentinel:
-    uses: slingshot/docs-sentinel/.github/workflows/audit.yml@v1
+    uses: slingshot/docs-sentinel/.github/workflows/audit.yml@v2
     secrets:
-      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+      MODEL_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
       SYNC_PR_TOKEN: ${{ secrets.SYNC_PR_TOKEN }}
     with:
+      # Model calls go through the Vercel AI Gateway; the default model is DeepSeek V4.1
+      # Flash 1214 at high effort, so model and effort stay unset.
+      provider: vercel
       # CLAUDE.md is a symlink to AGENTS.md and is deliberately excluded —
       # edits land via AGENTS.md. The .changeset/*.md files are release-notes
       # inputs, not living docs. The docs/ guide pages (the hand-written
